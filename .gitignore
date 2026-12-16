@@ -32,6 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local sqlite database
+*.db
+*.db-journal
+prisma/*.db*
+/public/uploads/*
 
 # vercel
 .vercel
@@ -39,3 +46,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+prisma/dev.db
+prisma/dev.db.backup
+.env
+.env.local
+
+
+prisma/*.db
+prisma/migrations_sqlite_old/
+prisma/migrations_sqlite_backup/

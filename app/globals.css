@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-fraunces: 'Fraunces', serif;
+    --font-work-sans: 'Work Sans', sans-serif;
+    
+    --color-cream: #f6efe4;
+    --color-cream-light: #fdfaf6;
+    --color-cream-dark: #eee4d4;
+    --color-teal: #1d4b47;
+    --color-teal-dark: #123330;
+    --color-teal-light: #2c6863;
+    --color-rose: #c98f86;
+    --color-rose-light: #f7ebe8;
+    --color-rose-dark: #a86c63;
+    --color-gold: #a97f43;
+    --color-gold-light: #dfbf83;
+    --color-gold-dark: #87622c;
+    --color-charcoal: #232220;
+    --color-muted: #736d65;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream-light);
+    color: var(--color-charcoal);
+    font-family: var(--font-work-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-fraunces), Georgia, serif;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  :where(a:any-link, button:not(:disabled), [role="button"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.99);
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+[class~="text-[#a97f43]"],
+[class~="text-[#87622c]"] {
+  color: #654719;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Custom Resin Aesthetic Utilities */
+.glass-panel {
+  background: rgba(253, 250, 246, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(201, 143, 134, 0.18);
+}
+
+.glass-panel-dark {
+  background: rgba(29, 75, 71, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(223, 191, 131, 0.22);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #a97f43 0%, #d4aa69 50%, #87622c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.teal-gradient-text {
+  background: linear-gradient(135deg, #1d4b47 0%, #2c6863 60%, #123330 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.resin-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.resin-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 80%
+  );
+  transform: rotate(30deg) translateY(-100%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.resin-shimmer:hover::after {
+  transform: rotate(30deg) translateY(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resin-shimmer::after {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6efe4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c98f86;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1d4b47;
 }

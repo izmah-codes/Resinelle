@@ -1,0 +1,299 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Category {
+  id            String        @id @default(cuid())
+  name          String
+  slug          String        @unique
+  sortOrder     Int           @default(0)
+  hidden        Boolean       @default(false)
+  coverImage    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  subcategories Subcategory[]
+  products      Product[]
+}
+
+model Subcategory {
+  id         String    @id @default(cuid())
+  name       String
+  slug       String
+  sortOrder  Int       @default(0)
+  categoryId String
+  category   Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  products   Product[]
+
+  @@unique([categoryId, slug])
+}
+
+model Product {
+  id                   String         @id @default(cuid())
+  name                 String
+  slug                 String         @unique
+  tagline              String
+  price                Int
+  originalPrice        Int?
+  categoryId           String
+  category             Category       @relation(fields: [categoryId], references: [id])
+  subcategoryId        String?
+  subcategory          Subcategory?   @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  tagsJson             String         @default("[]")
+  rating               Float          @default(5.0)
+  reviewsCount         Int            @default(0)
+  description          String
+  artisanStory         String         @default("")
+  careInstructionsJson String         @default("[]")
+  stockStatus          String         @default("In Stock")
+  stockQuantity        Int            @default(10)
+  leadTime             String         @default("Dispatches in 24 hours")
+  colorHex             String         @default("#1d4b47")
+  colorName            String         @default("Emerald & Jade")
+  availableColorsJson  String         @default("[]")
+  occasion             String         @default("Birthdays")
+  isBestseller         Boolean        @default(false)
+  isNewArrival         Boolean        @default(false)
+  isFeatured           Boolean        @default(false)
+  isCustomizable       Boolean        @default(false)
+  isPublished          Boolean        @default(true)
+  specsJson            String         @default("{}")
+  sizeOptionsJson      String         @default("[]")
+  reviewsJson          String         @default("[]")
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  images               ProductImage[]
+  favourites           Favourite[]
+  cartItems            CartItem[]
+  orderItems           OrderItem[]
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String
+  sortOrder Int      @default(0)
+  isMain    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+model User {
+  id                     String          @id @default(cuid())
+  name                   String?
+  email                  String          @unique
+  emailVerified          DateTime?
+  image                  String?
+  passwordHash           String?
+  phone                  String?
+  defaultCityId          String?
+  defaultAddress         String?
+  customRequestDraftJson String?
+  googleId               String?         @unique
+  resetToken             String?
+  resetTokenExpiry       DateTime?
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+  favourites             Favourite[]
+  cartItems              CartItem[]
+  orders                 Order[]
+  customRequests         CustomRequest[]
+  accounts               Account[]
+  sessions               Session[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Favourite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model CartItem {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity   Int      @default(1)
+  optionsKey String   @default("{}")
+  optionsJson String  @default("{}")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, productId, optionsKey])
+  @@index([productId])
+}
+
+model Order {
+  id                  String      @id @default(cuid())
+  orderNumber         String      @unique
+  userId              String?
+  user                User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName        String
+  customerEmail       String?
+  customerPhone       String
+  shippingCityId      String
+  shippingCityName    String
+  shippingAddress     String
+  shippingFee         Int         @default(0)
+  subtotal            Int
+  discountAmount      Int         @default(0)
+  promoCode           String?
+  total               Int
+  paymentMethod       String      @default("COD")
+  paymentStatus       String      @default("unpaid")
+  status              String      @default("New")
+  senderAccountName   String?
+  senderAccountNumber String?
+  transactionId       String?
+  paymentProofUrl     String?
+  notes               String?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  items               OrderItem[]
+}
+
+model OrderItem {
+  id                String   @id @default(cuid())
+  orderId           String
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId         String?
+  product           Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName       String
+  productImage      String
+  price             Int
+  quantity          Int
+  selectedSize      String?
+  isCustomOrder     Boolean  @default(false)
+  customDetailsJson String?
+}
+
+model CustomRequest {
+  id                     String   @id @default(cuid())
+  referenceCode          String   @unique
+  userId                 String?
+  user                   User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName           String?
+  customerPhone          String?
+  customerEmail          String?
+  productType            String
+  coloursJson            String   @default("[]")
+  customColourNote       String?
+  extrasJson             String   @default("[]")
+  personalisationText    String?
+  notes                  String?
+  referenceImageUrl      String?
+  referenceImageUrlsJson String   @default("[]")
+  estimatedPrice         Int
+  status                 String   @default("New")
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  url       String   @unique
+  filename  String
+  folder    String
+  sizeBytes Int      @default(0)
+  mimeType  String   @default("image/png")
+  createdAt DateTime @default(now())
+}
+
+model PromoCode {
+  id              String  @id @default(cuid())
+  code            String  @unique
+  discountPercent Int
+  minSpend        Int     @default(0)
+  description     String
+  isActive        Boolean @default(true)
+}
+
+model ShippingOption {
+  id            String  @id
+  city          String
+  fee           Int
+  estimatedDays String
+  sortOrder     Int     @default(0)
+  isActive      Boolean @default(true)
+}
+
+model StoreSettings {
+  id                    String   @id @default("default")
+  storeName             String   @default("Resinelle Studio")
+  contactPhone          String   @default("+92 300 1234567")
+  contactEmail          String   @default("hello@resinelle.pk")
+  whatsappNumber        String   @default("+92 300 1234567")
+  easypaisaTitle        String   @default("PLACEHOLDER - Set Easypaisa Title")
+  easypaisaNumber       String   @default("0300-0000000")
+  jazzcashTitle         String   @default("PLACEHOLDER - Set JazzCash Title")
+  jazzcashNumber        String   @default("0300-0000000")
+  bankName              String   @default("PLACEHOLDER - Set Bank Name")
+  bankAccountTitle      String   @default("PLACEHOLDER - Set Account Title")
+  bankAccountNumber     String   @default("00000000000000")
+  bankIban              String   @default("PK00XXXX0000000000000000")
+  bankBranch            String   @default("PLACEHOLDER - Set Branch")
+  freeShippingThreshold Int      @default(4000)
+  updatedAt             DateTime @updatedAt
+}
+
+model AdminUser {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String
+  passwordHash   String
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}

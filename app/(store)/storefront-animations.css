@@ -1,0 +1,464 @@
+.storefront-root {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+.storefront-root .store-assistant-toggle {
+  position: fixed;
+  right: max(env(safe-area-inset-right, 0px), 1.25rem);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+}
+
+.store-assistant-panel {
+  right: max(env(safe-area-inset-right, 0px), 1.25rem);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 6rem);
+  max-height: calc(100dvh - env(safe-area-inset-bottom, 0px) - 7rem);
+}
+
+.store-cursor-glow {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(223, 191, 131, 0.13) 0%, rgba(201, 143, 134, 0.05) 38%, transparent 72%);
+  will-change: transform, opacity;
+  transition: opacity 240ms ease-out;
+}
+
+.store-scroll-path {
+  position: relative;
+  z-index: 28;
+  pointer-events: none;
+}
+
+.store-scroll-path__vertical {
+  position: fixed;
+  top: 15vh;
+  right: 12px;
+  width: 26px;
+  height: 70vh;
+  overflow: visible;
+}
+
+.store-scroll-path__horizontal {
+  display: none;
+}
+
+.store-scroll-path__track,
+.store-scroll-path__progress {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.store-scroll-path__track {
+  stroke: rgba(29, 75, 71, 0.2);
+}
+
+.store-scroll-path__progress {
+  stroke-width: 2.5;
+}
+
+.store-scroll-path__drop {
+  position: fixed;
+  z-index: 2;
+  display: grid;
+  width: 30px;
+  height: 34px;
+  place-items: center;
+  filter: drop-shadow(0 0 7px rgba(223, 191, 131, 0.72));
+}
+
+.store-scroll-path__drop svg {
+  width: 20px;
+  height: 25px;
+  animation: resin-drop-glow 2.4s ease-in-out infinite;
+}
+
+.store-scroll-path__drop--vertical {
+  right: 10px;
+  transform: translateY(-50%);
+}
+
+.store-scroll-path__drop--horizontal {
+  display: none;
+}
+
+.store-cursor-glow,
+.store-scroll-path__drop svg,
+.store-hero-particle,
+.resin-wave-divider svg,
+.resin-drop-loader__drop,
+.resin-drop-loader__fill,
+.resin-drop-loader__ripple,
+.product-card-image::after,
+.resin-primary::before,
+.resin-ripple::after,
+.store-image-loader {
+  will-change: transform, opacity;
+}
+
+.resin-wave-divider {
+  position: relative;
+  z-index: 2;
+  height: 48px;
+  margin-top: -1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.resin-wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.store-hero-particle {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 7px;
+  height: 10px;
+  border-radius: 70% 30% 65% 35%;
+  background: linear-gradient(140deg, #f3d9a1, #a97f43);
+  box-shadow: 0 0 8px rgba(223, 191, 131, 0.42);
+  pointer-events: none;
+}
+
+.store-hero-particle--petal {
+  width: 10px;
+  height: 14px;
+  border-radius: 80% 20% 75% 25%;
+  background: linear-gradient(140deg, #f2d5ce, #c98f86);
+  box-shadow: none;
+}
+
+.product-card-image::after {
+  position: absolute;
+  z-index: 1;
+  top: -25%;
+  bottom: -25%;
+  left: -60%;
+  width: 42%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.46) 48%, transparent 82%);
+  transform: translateX(0) skewX(-18deg);
+  opacity: 0;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+}
+
+.group:hover .product-card-image::after,
+.group:focus-within .product-card-image::after {
+  transform: translateX(390%) skewX(-18deg);
+  opacity: 1;
+}
+
+.product-card-petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 10px;
+  border-radius: 80% 20% 75% 25%;
+  background: #c98f86;
+  pointer-events: none;
+}
+
+.resin-primary,
+.resin-ripple {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.storefront-root button:not(.resin-ripple):not(:disabled):not(.store-assistant-toggle):not(.store-back-to-top) {
+  position: relative;
+  isolation: isolate;
+}
+
+.storefront-root button:not(.resin-ripple):not(:disabled):not(.store-assistant-toggle):not(.store-back-to-top)::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(223, 191, 131, 0.26), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.3);
+  transition: transform 460ms ease-out, opacity 460ms ease-out;
+}
+
+.storefront-root button:not(.resin-ripple):not(:disabled):not(.store-assistant-toggle):not(.store-back-to-top):active::after {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+.resin-primary::before {
+  position: absolute;
+  z-index: 0;
+  inset: -35% -20%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(223, 191, 131, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%) skewX(-18deg);
+  opacity: 0;
+}
+
+.resin-primary:hover::before,
+.resin-primary:focus-visible::before {
+  transform: translateX(120%) skewX(-18deg);
+  opacity: 1;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+}
+
+.resin-primary > *,
+.resin-ripple > * {
+  position: relative;
+  z-index: 1;
+}
+
+.resin-ripple::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  content: "";
+  border-radius: 50%;
+  background: rgba(223, 191, 131, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.resin-ripple:active::after {
+  animation: resin-button-ripple 460ms ease-out;
+}
+
+.resin-drop-loader {
+  display: inline-grid;
+  width: 32px;
+  height: 38px;
+  color: #1d4b47;
+  place-items: center;
+}
+
+.resin-drop-loader svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.resin-drop-loader__drop {
+  transform-origin: 50% 70%;
+  animation: resin-drop-fill 680ms ease-in-out infinite alternate;
+}
+
+.resin-drop-loader__fill {
+  transform-origin: 50% 80%;
+  animation: resin-liquid-fill 680ms ease-in-out infinite alternate;
+}
+
+.resin-drop-loader__ripple {
+  transform-origin: 50% 50%;
+  animation: resin-loader-ripple 850ms ease-out infinite;
+}
+
+.store-image-loader {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #1d4b47;
+  background: linear-gradient(135deg, rgba(246, 239, 228, 0.95), rgba(238, 228, 212, 0.9), rgba(246, 239, 228, 0.95));
+}
+
+.store-cart-flight {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 2px solid #dfbf83;
+  border-radius: 50%;
+  box-shadow: 0 5px 16px rgba(18, 51, 48, 0.3);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.resin-swirl-preview {
+  position: relative;
+  height: 84px;
+  overflow: hidden;
+  border: 1px solid rgba(29, 75, 71, 0.14);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 18% 80%, rgba(255, 255, 255, 0.8), transparent 40%),
+    linear-gradient(135deg, #fdfaf6, #eee4d4);
+}
+
+.resin-swirl-preview__blob {
+  position: absolute;
+  width: 46%;
+  height: 115%;
+  border-radius: 50%;
+  filter: blur(14px);
+  opacity: 0.78;
+  transform: rotate(-18deg);
+}
+
+.resin-swirl-preview__highlight {
+  position: absolute;
+  inset: 14px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.storefront-root .resin-petal-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.storefront-root .resin-petal-burst span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 8px;
+  border-radius: 80% 20% 75% 25%;
+  background: #c98f86;
+}
+
+.storefront-root [role="dialog"]:not([aria-label="Mobile navigation"]) > div:last-child {
+  padding-bottom: max(env(safe-area-inset-bottom), 12px);
+}
+
+@keyframes resin-drop-glow {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes resin-drop-fill {
+  from { opacity: 0.78; transform: scaleY(0.92); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes resin-liquid-fill {
+  from { opacity: 0.66; transform: scaleY(0.74); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes resin-loader-ripple {
+  0% { opacity: 0.55; transform: scale(0.62); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+@keyframes resin-button-ripple {
+  0% { opacity: 0.36; transform: translate(-50%, -50%) scale(0); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(12); }
+}
+
+@media (max-width: 639px) {
+  .store-scroll-path__vertical,
+  .store-scroll-path__drop--vertical {
+    display: none;
+  }
+
+  .store-scroll-path__horizontal {
+    position: fixed;
+    z-index: 30;
+    top: 4px;
+    right: 12px;
+    left: 12px;
+    display: block;
+    width: calc(100vw - 24px);
+    height: 14px;
+    overflow: visible;
+  }
+
+  .store-scroll-path__drop--horizontal {
+    top: -1px;
+    display: grid;
+    width: 20px;
+    height: 20px;
+    transform: translateX(-50%);
+  }
+
+  .store-scroll-path__drop--horizontal svg {
+    width: 13px;
+    height: 16px;
+  }
+
+  .storefront-root [role="dialog"]:not([aria-label="Mobile navigation"]) > div:last-child {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh !important;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: max(env(safe-area-inset-bottom), 12px);
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .store-scroll-path__drop--horizontal,
+  .store-scroll-path__horizontal {
+    display: none;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .storefront-root button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-cursor-glow,
+  .store-scroll-path,
+  .store-hero-particle,
+  .resin-petal-burst,
+  .resin-wave-divider,
+  .product-card-image::after,
+  .resin-primary::before,
+  .resin-ripple::after,
+  .storefront-root button:not(.resin-ripple):not(.store-assistant-toggle):not(.store-back-to-top)::after {
+    display: none !important;
+  }
+
+  .storefront-root *,
+  .storefront-root *::before,
+  .storefront-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .resin-drop-loader__drop,
+  .resin-drop-loader__fill,
+  .resin-drop-loader__ripple,
+  .store-scroll-path__drop svg {
+    animation: none !important;
+  }
+
+  .resin-drop-loader__ripple {
+    opacity: 0.2;
+  }
+
+  .store-hero-background {
+    transform: none !important;
+  }
+}

@@ -16,9 +16,13 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customer accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Customer credentials, Google accounts, favourites, orders, and custom requests use the Prisma database. Set `CUSTOMER_AUTH_SECRET` to a random secret distinct from the admin `AUTH_SECRET`. Google sign-in is enabled when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set.
+
+Password recovery requires SMTP configuration: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, and `EMAIL_FROM`. Set `AUTH_URL` to the canonical site origin so reset links point to the correct deployment.
+
+After updating Prisma schema, run `npm run db:prepare`, sync the database with `npx prisma db push`, then regenerate the client with `npm run db:generate`.
 
 ## Learn More
 
