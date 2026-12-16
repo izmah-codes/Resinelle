@@ -16,7 +16,6 @@ export default function AboutSection() {
 
         {/* LEFT — Text */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -48,7 +47,6 @@ export default function AboutSection() {
 
         {/* RIGHT — Image */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}

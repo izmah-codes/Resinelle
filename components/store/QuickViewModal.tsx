@@ -68,7 +68,7 @@ function QuickViewContent({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2">
       <div>
-        <div className="relative aspect-square bg-[#f6efe4] md:aspect-auto md:min-h-[380px]">
+        <div className="relative h-[30dvh] min-h-[180px] max-h-[260px] bg-[#f6efe4] md:aspect-auto md:h-[70vh] md:max-h-[600px] md:min-h-[380px]">
           <ResinImage
             src={heroImage.src}
             alt={heroImage.alt}
@@ -239,8 +239,9 @@ export default function QuickViewModal() {
     <Modal
       isOpen={Boolean(quickViewProduct)}
       onClose={() => setQuickViewProduct(null)}
-      title={quickViewProduct?.name || "Quick View"}
+      ariaLabel={`Quick view for ${quickViewProduct?.name || "product"}`}
       maxWidthClass="sm:max-w-3xl"
+      mobileCompact
     >
       {quickViewProduct && (
         <QuickViewContent

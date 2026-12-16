@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image, { ImageProps } from "next/image";
 import ResinDropLoader from "@/components/store/ResinDropLoader";
 import { RESINELLE_BLUR_DATA_URL } from "@/components/ui/ResinImage";
@@ -19,11 +19,18 @@ export default function StoreResinImage({
   fill = true,
   ...rest
 }: StoreResinImageProps) {
+  const imageRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    if (image?.complete && image.naturalWidth > 0) setLoaded(true);
+  }, [src]);
 
   return (
     <div className={`relative h-full w-full overflow-hidden bg-[#f6efe4] ${wrapperClassName}`}>
       <Image
+        ref={imageRef}
         src={src}
         alt={alt}
         fill={fill}
@@ -32,7 +39,7 @@ export default function StoreResinImage({
         blurDataURL={RESINELLE_BLUR_DATA_URL}
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
-        className={`transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"} ${className}`}
+        className={className}
         {...rest}
       />
       {!loaded && (

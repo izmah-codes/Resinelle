@@ -279,7 +279,7 @@
   display: grid;
   place-items: center;
   color: #1d4b47;
-  background: linear-gradient(135deg, rgba(246, 239, 228, 0.95), rgba(238, 228, 212, 0.9), rgba(246, 239, 228, 0.95));
+  background: transparent;
 }
 
 .store-cart-flight {
@@ -342,7 +342,7 @@
   background: #c98f86;
 }
 
-.storefront-root [role="dialog"]:not([aria-label="Mobile navigation"]) > div:last-child {
+.storefront-root [role="dialog"]:not([aria-label="Mobile navigation"]):not([data-mobile-compact="true"]) > div:last-child {
   padding-bottom: max(env(safe-area-inset-bottom), 12px);
 }
 
@@ -402,12 +402,19 @@
     height: 16px;
   }
 
-  .storefront-root [role="dialog"]:not([aria-label="Mobile navigation"]) > div:last-child {
+  .storefront-root [role="dialog"]:not([aria-label="Mobile navigation"]):not([data-mobile-compact="true"]) > div:last-child {
     width: 100%;
     height: 100dvh;
     max-height: 100dvh !important;
     padding-top: env(safe-area-inset-top);
     padding-bottom: max(env(safe-area-inset-bottom), 12px);
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+
+  .storefront-root [role="dialog"][data-mobile-compact="true"] > div:last-child {
+    width: calc(100% - 1rem);
+    height: auto;
+    max-height: 80dvh !important;
     border-radius: 1.5rem 1.5rem 0 0;
   }
 }

@@ -59,7 +59,6 @@ export default function HeroSection() {
         <div className="max-w-2xl">
           {/* Top Pill Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, ease: HERO_EASE }}
             className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-4.5 py-1.5 rounded-full text-white text-xs font-semibold tracking-widest uppercase mb-8 shadow-sm"
@@ -70,7 +69,6 @@ export default function HeroSection() {
 
           {/* Heading */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.1, ease: HERO_EASE }}
             className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] tracking-tight mb-6 drop-shadow-sm"
@@ -81,7 +79,6 @@ export default function HeroSection() {
 
           {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.2, ease: HERO_EASE }}
             className="text-white/90 text-base sm:text-lg leading-relaxed mb-10 max-w-xl font-sans drop-shadow-xs"
@@ -91,7 +88,6 @@ export default function HeroSection() {
 
           {/* Action Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.3, ease: HERO_EASE }}
             className="flex flex-wrap items-center gap-4"

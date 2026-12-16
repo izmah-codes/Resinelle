@@ -12,6 +12,7 @@ interface ModalProps {
   ariaLabel?: string;
   variant?: "dialog" | "drawer-right" | "drawer-left" | "bottom-sheet";
   maxWidthClass?: string;
+  mobileCompact?: boolean;
   hasUnsavedChanges?: boolean;
   hideCloseButton?: boolean;
   children: React.ReactNode;
@@ -24,6 +25,7 @@ export default function Modal({
   ariaLabel,
   variant = "dialog",
   maxWidthClass = "sm:max-w-xl",
+  mobileCompact = false,
   hasUnsavedChanges = false,
   hideCloseButton = false,
   children,
@@ -100,6 +102,7 @@ export default function Modal({
           className={wrapperClasses}
           role="dialog"
           aria-modal="true"
+          data-mobile-compact={mobileCompact ? "true" : undefined}
           aria-labelledby={title ? titleId : undefined}
           aria-label={!title ? ariaLabel : undefined}
         >
